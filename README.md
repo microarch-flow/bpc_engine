@@ -12,6 +12,18 @@ decode 与 prefill 阶段的工作量：
 
 项目只依赖 Python 标准库，建议使用 Python 3.10 或更高版本。
 
+## 浏览模型计算结构
+
+在仓库根目录用 Python 3.10 或更高版本启动本地服务。
+
+```bash
+python3 -m model_viewer
+```
+
+在浏览器打开 [http://127.0.0.1:8000](http://127.0.0.1:8000)。用模型选择器切换 **GLM-5.3**、**Qwen3-8B** 和 **GLM-5.2**，从总览进入一层 Transformer、注意力或 FFN。点击算子可查看公式，点击张量可查看形状、生产者和消费者。地址栏可保存当前模型、模块和选中节点。服务内置界面与数学字体，不需要下载模型权重。
+
+默认监听本机地址。可用 `python3 -m model_viewer --port 8080` 更换端口，按 Ctrl+C 停止。安装本项目后也可运行 `bpc-model-viewer`。Qwen3-8B 与 GLM-5.2 复用仓库里的模型配置，GLM-5.3 的结构参数来自固定版本的官方 checkpoint 配置。图中各模块提供来源。下方 CLI 用于计算 FLOPs 与流量。
+
 ## 文档导航
 
 - [Decode 趋势指标定义](docs/decode_trend_metrics.md)：`C/B`、FLOPs、logical-HBM
