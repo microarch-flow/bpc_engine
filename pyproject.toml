@@ -11,6 +11,14 @@ dependencies = []
 
 [project.scripts]
 decode-engine = "decode_engine.cli:main"
+bpc-model-viewer = "model_viewer.server:main"
 
 [tool.setuptools]
-packages = ["decode_engine"]
+packages = ["decode_engine", "model_viewer", "model_viewer.profiles"]
+
+[tool.setuptools.package-dir]
+"model_viewer.profiles" = "configs/16bit"
+
+[tool.setuptools.package-data]
+model_viewer = ["static/*.html", "static/*.css", "static/*.js", "static/*.woff2", "static/*.txt"]
+"model_viewer.profiles" = ["qwen3_8b_16bit.json", "glm_5_2_dsa_16bit.json"]
